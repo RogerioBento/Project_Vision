@@ -1,0 +1,11 @@
+{
+    "name": "bentosystems/odontovision-api",
+    "description": "OdontoVision API",
+    "require": {
+        "php": ">=8.1",
+        "firebase/php-jwt": "^6.10"
+    },
+    "autoload": {
+        "classmap": ["models/", "controllers/", "middleware/"]
+    }
+}

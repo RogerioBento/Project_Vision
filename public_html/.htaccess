@@ -1,0 +1,35 @@
+# OdontoVision — public_html (Hostinger)
+# Use este arquivo em public_html/.htaccess
+
+DirectoryIndex index.html
+
+# Não listar diretórios
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+RewriteEngine On
+RewriteBase /
+
+# Bloquear acesso à pasta api/config (sem usar Location, mais seguro no Hostinger)
+RewriteRule ^api/config/ - [F,L]
+
+# CORS
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "https://khaki-mosquito-939437.hostingersite.com"
+  Header set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+  Header set Access-Control-Allow-Headers "Authorization, Content-Type"
+</IfModule>
+
+# Preflight OPTIONS
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^ - [R=200,L]
+
+# API: encaminhar para index.php (exceto arquivos reais em api/scripts/)
+RewriteRule ^api/scripts/ - [L]
+RewriteRule ^api/(.*)$ api/index.php?route=$1 [QSA,L]
+
+# SPA: se não for arquivo nem pasta, servir index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
